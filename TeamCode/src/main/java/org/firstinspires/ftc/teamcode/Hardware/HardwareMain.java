@@ -83,6 +83,9 @@ public class HardwareMain {
     public static CRServo leftSideRoller = null;
     public static CRServo rightSideRoller = null;
 
+    //Blocker Servo
+    public static Servo transferServo = null;
+
 
 //declare variables for the "drive" method.
 //    double driveTheta, r, newRight, newForward;
@@ -143,9 +146,10 @@ public class HardwareMain {
 
         //Servo Side Rollers
         leftSideRoller = hardwareMap.get(CRServo.class, "leftRoller");
-        leftSideRoller.setDirection(DcMotorSimple.Direction.FORWARD);
         rightSideRoller = hardwareMap.get(CRServo.class, "rightRoller");
-        rightSideRoller.setDirection(DcMotorSimple.Direction.REVERSE);
+
+        //Transfer Servo
+        transferServo = hardwareMap.get(Servo.class, "transferServo");
 
                 /*
         imu = hardwareMap.get(IMU.class, "imu");
@@ -200,6 +204,9 @@ public class HardwareMain {
     public void transferOff(){
         transferMotor.setPower(0);
     }
+    public void transferReverse(){
+        transferMotor.setPower(-0.5);
+    }
 
     //Shooter Methods
     public void shooterOn(){
@@ -211,11 +218,28 @@ public class HardwareMain {
 
 
     public void rollersOn(){
-        leftSideRoller.setPower(0.8);
+        leftSideRoller.setPower(-0.8);
         rightSideRoller.setPower(0.8);
     }
     public void rollersOff(){
         leftSideRoller.setPower(0);
         rightSideRoller.setPower(0);
+    }
+
+    public void transferOpen(){
+        transferServo.setPosition(0.07);
+    }
+    public void transferClosed(){
+        transferServo.setPosition(0);
+    }
+
+    public void transferIncrementUp(){
+        transferServo.setPosition(transferServo.getPosition()+0.01);
+    }
+    public void transferIncrementDown(){
+        transferServo.setPosition(transferServo.getPosition()-0.01);
+    }
+    public double getTransferPosition(){
+        return transferServo.getPosition();
     }
 }

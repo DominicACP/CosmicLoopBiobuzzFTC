@@ -43,6 +43,7 @@ public class Teleop_V1 extends OpMode {
             }
         }
         follower.update();
+        telemetry.update();
 
         //Intake commands
         if(gamepad1.bWasPressed()){
@@ -64,6 +65,7 @@ public class Teleop_V1 extends OpMode {
         //Shooter commands
         if(gamepad1.a){
             robot.shooterOn();
+            telemetry.addLine("Shooter on");
         }
         if(gamepad1.dpad_up){
             robot.shooterOff();
@@ -79,8 +81,18 @@ public class Teleop_V1 extends OpMode {
         if(gamepad1.xWasPressed()){
             robot.transferOn();
         }
-        if(gamepad1.xWasReleased()){
+        if(gamepad1.xWasReleased() || gamepad1.yWasReleased()){
             robot.transferOff();
+        }
+        if(gamepad1.yWasPressed()){
+            robot.transferReverse();
+        }
+
+        if(gamepad1.dpad_left){
+            robot.transferOpen();
+        }
+        if(gamepad1.dpad_right){
+            robot.transferClosed();
         }
 
         //In case we need it
