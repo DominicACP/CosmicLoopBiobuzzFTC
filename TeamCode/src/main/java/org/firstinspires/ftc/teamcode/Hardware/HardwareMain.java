@@ -141,7 +141,7 @@ public class HardwareMain {
         //Shooter
         shooterMotor = hardwareMap.get(DcMotorEx.class, "shooter");
         shooterMotor.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
-        shooterMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        shooterMotor.setDirection(DcMotorSimple.Direction.FORWARD);
         shooterMotor.setPower(0);
 
         //Servo Side Rollers
@@ -210,10 +210,14 @@ public class HardwareMain {
 
     //Shooter Methods
     public void shooterOn(){
-        shooterMotor.setPower(1);
+        shooterMotor.setPower(0.63);
     }
     public void shooterOff(){
         shooterMotor.setPower(0);
+    }
+
+    public double getShooterSpeed(){
+        return shooterMotor.getPower();
     }
 
 
@@ -241,5 +245,15 @@ public class HardwareMain {
     }
     public double getTransferPosition(){
         return transferServo.getPosition();
+    }
+
+    public void ShooterIncrementUp(){
+        shooterMotor.setPower(getShooterSpeed()+0.05);
+    }
+    public void ShooterIncrementDown(){
+        shooterMotor.setPower(getShooterSpeed()-0.05);
+    }
+    public double shooterGetSpeed(){
+        return shooterMotor.getPower();
     }
 }

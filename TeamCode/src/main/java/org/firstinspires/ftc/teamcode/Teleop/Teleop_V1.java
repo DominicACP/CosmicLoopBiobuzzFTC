@@ -95,6 +95,7 @@ public class Teleop_V1 extends OpMode {
             robot.transferClosed();
         }
 
+
         //In case we need it
         /*        switch (state){
 //            case INTAKE:
